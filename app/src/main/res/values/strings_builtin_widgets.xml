@@ -13,6 +13,21 @@
     <string name="builtin_widget_tasks">Tasks</string>
     <string name="builtin_widget_notes">Scratchpad</string>
     <string name="builtin_widget_calendar">Calendar</string>
+    <string name="builtin_widget_tlhome_art">TL-Home Art</string>
+    <string name="builtin_widget_tlhome_state">Phone State</string>
+    <string name="builtin_widget_tlhome_shortcut">Graffiti Shortcut</string>
+    <string name="builtin_widget_tlhome_music">TL-Home Music</string>
+    <string name="builtin_widget_tlhome_gif">TL-Home GIF</string>
+
+    <string name="tlhome_cfg_label">Label</string>
+    <string name="tlhome_cfg_command">Command or app</string>
+    <string name="tlhome_cfg_title">Window title</string>
+    <string name="tlhome_cfg_gradient">Colors (hex,hex)</string>
+    <string name="tlhome_cfg_path">Image or GIF path</string>
+    <string name="tlhome_state_title">PHONE STATE</string>
+    <string name="tlhome_yt_music">YT Music</string>
+    <string name="tlhome_no_tracks">No local tracks</string>
+    <string name="tlhome_gif_empty">GIF</string>
 
     <string name="builtin_widget_settings_save">Save</string>
     <string name="builtin_widget_settings_title">%1$s settings</string>

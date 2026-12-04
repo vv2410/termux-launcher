@@ -24,6 +24,11 @@ public final class BuiltinWidgetFactory {
             case TASKS: return new TasksWidgetView(context, services, style);
             case NOTES: return new NotesWidgetView(context, services, style);
             case CALENDAR: return new CalendarWidgetView(context, services, style);
+            case TLHOME_ART: return new TlHomeArtWidgetView(context, services, style);
+            case TLHOME_STATE: return new TlHomeStateWidgetView(context, services, style);
+            case TLHOME_SHORTCUT: return new TlHomeShortcutWidgetView(context, services, style);
+            case TLHOME_MUSIC: return new TlHomeMusicWidgetView(context, services, style);
+            case TLHOME_GIF: return new TlHomeGifWidgetView(context, services, style);
             default: throw new IllegalArgumentException("unknown kind " + kind);
         }
     }

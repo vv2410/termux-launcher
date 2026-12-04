@@ -295,6 +295,9 @@ public abstract class BuiltinWidgetView extends FrameLayout {
     /** The settings this widget offers; empty means no cog in edit mode. */
     @NonNull public List<ConfigField> configFields() { return Collections.emptyList(); }
 
+    /** Whether the widget draws the rounded card backdrop and outline; false for floating art/graffiti. */
+    protected boolean hasCardChrome() { return true; }
+
     /** The content frame the span layout goes into. */
     @NonNull protected final FrameLayout content() { return content; }
 
@@ -353,11 +356,26 @@ public abstract class BuiltinWidgetView extends FrameLayout {
     // ----- chrome ---------------------------------------------------------------------------
 
     private void applyChrome() {
+        if (!hasCardChrome()) {
+            background.setBackground(null);
+            background.setClipToOutline(false);
+            background.setOutlineProvider(null);
+            content.setClipToOutline(false);
+            content.setOutlineProvider(null);
+            background.invalidateOutline();
+            content.invalidateOutline();
+            setClickable(true);
+            setFocusable(true);
+            setOnClickListener(v -> onTap());
+            return;
+        }
         GradientDrawable card = new GradientDrawable();
         card.setColor(style.card);
         card.setCornerRadius(style.cornerRadiusPx);
         if (style.hasRim()) card.setStroke(Math.round(style.rimWidthPx), style.rim);
         background.setBackground(card);
+        background.setClipToOutline(true);
+        content.setClipToOutline(true);
         background.setOutlineProvider(new ViewOutlineProvider() {
             @Override public void getOutline(View view, Outline out) {
                 out.setRoundRect(0, 0, view.getWidth(), view.getHeight(), style.cornerRadiusPx);

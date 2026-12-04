@@ -22,7 +22,12 @@ public enum BuiltinWidgetKind {
     NOTIFICATIONS("notifications", R.string.builtin_widget_notifications, 2, 2),
     TASKS("tasks", R.string.builtin_widget_tasks, 2, 2),
     NOTES("notes", R.string.builtin_widget_notes, 2, 2),
-    CALENDAR("calendar.month", R.string.builtin_widget_calendar, 2, 2);
+    CALENDAR("calendar.month", R.string.builtin_widget_calendar, 2, 2),
+    TLHOME_ART("tlhome.art", R.string.builtin_widget_tlhome_art, 1, 2),
+    TLHOME_STATE("tlhome.state", R.string.builtin_widget_tlhome_state, 2, 2),
+    TLHOME_SHORTCUT("tlhome.shortcut", R.string.builtin_widget_tlhome_shortcut, 2, 1),
+    TLHOME_MUSIC("tlhome.music", R.string.builtin_widget_tlhome_music, 4, 1),
+    TLHOME_GIF("tlhome.gif", R.string.builtin_widget_tlhome_gif, 2, 2);
 
     @NonNull public final String id;
     @StringRes public final int label;
