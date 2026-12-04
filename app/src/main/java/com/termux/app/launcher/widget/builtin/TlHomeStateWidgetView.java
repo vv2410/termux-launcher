@@ -1,7 +1,6 @@
 package com.termux.app.launcher.widget.builtin;
 
 import android.content.Context;
-import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.text.TextUtils;
 import android.view.Gravity;
@@ -202,14 +201,14 @@ public class TlHomeStateWidgetView extends BuiltinWidgetView {
             }
         }
         if (ramBar != null) {
-            ramBar.setProgress(Math.max(0f, Math.min(1f, st.ramPct / 100f)));
+            ramBar.set(Math.max(0f, Math.min(1f, st.ramPct / 100f)), 0xFF3DADFA);
         }
         if (romText != null) {
             romText.setText(String.format(Locale.US, "ROM: %.0f / %.0f GB (%d%%)",
                 st.romUsedGb, st.romTotalGb, st.romPct));
         }
         if (romBar != null) {
-            romBar.setProgress(Math.max(0f, Math.min(1f, st.romPct / 100f)));
+            romBar.set(Math.max(0f, Math.min(1f, st.romPct / 100f)), 0xFFB373FA);
         }
         if (tempText != null) {
             if (span() == BuiltinWidgetSpan.ONE_BY_ONE) {

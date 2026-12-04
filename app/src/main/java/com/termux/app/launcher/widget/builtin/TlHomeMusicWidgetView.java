@@ -3,6 +3,7 @@ package com.termux.app.launcher.widget.builtin;
 import android.content.ActivityNotFoundException;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Color;
 import android.graphics.drawable.GradientDrawable;
 import android.media.AudioAttributes;
 import android.media.MediaPlayer;
@@ -408,7 +409,7 @@ public class TlHomeMusicWidgetView extends BuiltinWidgetView {
         if (totalView != null) totalView.setText(durMs > 0L ? TlHomeHelper.formatMmSs(durMs) : "--:--");
         if (progressBar != null) {
             float ratio = durMs > 0L ? Math.max(0f, Math.min(1f, (float) posMs / durMs)) : 0f;
-            progressBar.setProgress(ratio);
+            progressBar.set(ratio, 0xFF47D1FF);
         }
         if (playBtn != null) {
             playBtn.setText(isPlayingNow ? "❚❚" : "▶");
