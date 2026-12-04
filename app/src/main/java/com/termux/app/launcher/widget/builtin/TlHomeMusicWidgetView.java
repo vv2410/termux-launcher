@@ -141,90 +141,91 @@ public class TlHomeMusicWidgetView extends BuiltinWidgetView {
     }
 
     @NonNull private View buildOneByOne(@NonNull BuiltinWidgetUi ui) {
-        titleView = singleLine(ui, 9.5f, 0xFFF5F8FF, true);
+        titleView = singleLine(ui, 9f, 0xFFF5F8FF, true);
         titleView.setGravity(Gravity.CENTER_HORIZONTAL);
-        playBtn = makeCircleButton("▶", 28, 0xFF3D9EF9, ui, v -> onPlayPauseClicked());
-        LinearLayout col = ui.column(4, titleView, playBtn);
-        col.setGravity(Gravity.CENTER);
-        inset(col, 6, 5, 6, 5, ui);
+        playBtn = makeCircleButton("▶", 24, 0xFF3D9EF9, ui, v -> onPlayPauseClicked());
+        FitStack col = FitStack.column(getContext()).centerAcross().centerAlong()
+            .add(playBtn, FitStack.ESSENTIAL, 0)
+            .add(titleView, 10, ui.dp(2));
+        inset(col, 5, 4, 5, 4, ui);
         return col;
     }
 
     @NonNull private View buildTwoByOne(@NonNull BuiltinWidgetUi ui) {
-        titleView = singleLine(ui, 10f, 0xFFF5F8FF, true);
-        View controls = buildControlRow(ui, 24, 34);
-        FitStack stack = FitStack.column(getContext())
+        titleView = singleLine(ui, 9.5f, 0xFFF5F8FF, true);
+        View controls = buildControlRow(ui, 22, 6);
+        FitStack stack = FitStack.column(getContext()).centerAlong()
             .add(titleView, FitStack.ESSENTIAL, 0)
-            .add(controls, FitStack.ESSENTIAL, ui.dp(4));
-        inset(stack, 8, 5, 8, 5, ui);
+            .add(controls, FitStack.ESSENTIAL, ui.dp(3));
+        inset(stack, 8, 4, 8, 4, ui);
         return stack;
     }
 
     @NonNull private View buildFourByOne(@NonNull BuiltinWidgetUi ui) {
-        View top = buildHeaderRow(ui, false);
+        View top = buildHeaderRow(ui, false, 18);
         View bar = buildProgressRow(ui);
-        View controls = buildControlRow(ui, 26, 48);
+        View controls = buildControlRow(ui, 22, 12);
 
-        FitStack stack = FitStack.column(getContext())
+        FitStack stack = FitStack.column(getContext()).centerAlong()
             .add(top, FitStack.ESSENTIAL, 0)
             .add(bar, 30, ui.dp(3))
-            .add(controls, FitStack.ESSENTIAL, ui.dp(3));
-        inset(stack, 10, 5, 10, 5, ui);
+            .add(controls, FitStack.ESSENTIAL, ui.dp(2));
+        inset(stack, 8, 4, 8, 4, ui);
         return stack;
     }
 
     @NonNull private View buildFullDeck(@NonNull BuiltinWidgetUi ui) {
-        View top = buildHeaderRow(ui, true);
+        View top = buildHeaderRow(ui, true, 20);
         View bar = buildProgressRow(ui);
-        View controls = buildControlRow(ui, 32, 54);
+        View controls = buildControlRow(ui, 26, 4);
 
-        FitStack stack = FitStack.column(getContext())
+        FitStack stack = FitStack.column(getContext()).centerAlong()
             .add(top, FitStack.ESSENTIAL, 0)
-            .add(bar, 30, ui.dp(6))
-            .add(controls, FitStack.ESSENTIAL, ui.dp(8));
-        inset(stack, 12, 8, 12, 8, ui);
+            .add(bar, 30, ui.dp(5))
+            .add(controls, FitStack.ESSENTIAL, ui.dp(6));
+        inset(stack, 10, 6, 10, 6, ui);
         return stack;
     }
 
-    @NonNull private View buildHeaderRow(@NonNull BuiltinWidgetUi ui, boolean withQueue) {
-        TextView disc = ui.text("●", 15f, ui.style.sansBold, 0xFFF5476B);
+    @NonNull private View buildHeaderRow(@NonNull BuiltinWidgetUi ui, boolean withQueue, int discDp) {
+        TextView disc = ui.text("●", discDp * 0.65f, ui.style.sansBold, 0xFFF5476B);
         GradientDrawable discBg = new GradientDrawable();
         discBg.setShape(GradientDrawable.OVAL);
         discBg.setColor(0x38F03D61);
         discBg.setStroke(Math.max(1, ui.dp(1)), 0xD8F55C80);
         disc.setBackground(discBg);
         disc.setGravity(Gravity.CENTER);
-        BuiltinWidgetUi.size(disc, ui.dp(22), ui.dp(22));
+        BuiltinWidgetUi.size(disc, ui.dp(discDp), ui.dp(discDp));
 
-        titleView = singleLine(ui, 10.5f, 0xFFF5F8FF, true);
+        titleView = singleLine(ui, 10f, 0xFFF5F8FF, true);
         View titleBlock;
         if (withQueue) {
-            queueView = singleLine(ui, 8.5f, 0xFFA6BDEC, false);
+            queueView = singleLine(ui, 8f, 0xFFA6BDEC, false);
             titleBlock = ui.column(1, titleView, queueView);
         } else {
             titleBlock = titleView;
         }
 
-        TextView ytPill = singleLine(ui, 8.5f, Color.WHITE, true);
+        TextView ytPill = singleLine(ui, 8f, Color.WHITE, true);
         ytPill.setText(R.string.tlhome_yt_music);
         ytPill.setGravity(Gravity.CENTER);
-        ytPill.setPadding(ui.dp(7), ui.dp(2), ui.dp(7), ui.dp(2));
+        ytPill.setPadding(ui.dp(6), ui.dp(2), ui.dp(6), ui.dp(2));
         GradientDrawable pillBg = new GradientDrawable();
         pillBg.setColor(0xD2E62E4D);
         pillBg.setCornerRadius(99f * ui.style.density);
         ytPill.setBackground(pillBg);
         ytPill.setOnClickListener(v -> launchYtMusic());
 
-        LinearLayout row = ui.row(6, disc, BuiltinWidgetUi.flex(titleBlock), ytPill);
+        LinearLayout row = ui.row(5, disc, BuiltinWidgetUi.flex(titleBlock), ytPill);
         row.setGravity(Gravity.CENTER_VERTICAL);
         return row;
     }
 
     @NonNull private View buildProgressRow(@NonNull BuiltinWidgetUi ui) {
-        elapsedView = ui.text("00:00", 8.5f, ui.style.monoMedium, 0xFFC7DCF5);
-        totalView = ui.text("--:--", 8.5f, ui.style.monoMedium, 0xFFC7DCF5);
+        elapsedView = ui.text("00:00", 8f, ui.style.monoMedium, 0xFFC7DCF5);
+        totalView = ui.text("--:--", 8f, ui.style.monoMedium, 0xFFC7DCF5);
         progressBar = ui.bar(0f, 0xFF47D1FF, 4);
-        LinearLayout row = ui.row(6, elapsedView, BuiltinWidgetUi.flex(progressBar), totalView);
+        LinearLayout row = ui.row(5, elapsedView, BuiltinWidgetUi.flex(progressBar), totalView);
         row.setGravity(Gravity.CENTER_VERTICAL);
         return row;
     }
@@ -234,8 +235,12 @@ public class TlHomeMusicWidgetView extends BuiltinWidgetView {
         playBtn = makeCircleButton("▶", playDp, 0xFF3D9EF9, ui, v -> onPlayPauseClicked());
         TextView next = makeFlatButton("⏭", playDp, ui, v -> onNextClicked());
 
-        LinearLayout row = ui.row(Math.max(4, gapDp / 3), prev, playBtn, next);
-        row.setGravity(Gravity.CENTER);
+        FitStack row = FitStack.row(getContext()).centerAlong()
+            .add(prev, 20, 0)
+            .add(playBtn, FitStack.ESSENTIAL, ui.dp(gapDp))
+            .add(next, 20, ui.dp(gapDp));
+        row.setLayoutParams(new LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT));
         return row;
     }
 
@@ -258,7 +263,7 @@ public class TlHomeMusicWidgetView extends BuiltinWidgetView {
                                              @NonNull OnClickListener listener) {
         TextView tv = ui.text(glyph, Math.max(10f, dpSize * 0.45f), ui.style.sansBold, 0xFFEBF5FF);
         tv.setGravity(Gravity.CENTER);
-        BuiltinWidgetUi.size(tv, ui.dp(dpSize + 6), ui.dp(dpSize));
+        BuiltinWidgetUi.size(tv, ui.dp(dpSize), ui.dp(dpSize));
         tv.setOnClickListener(listener);
         return tv;
     }

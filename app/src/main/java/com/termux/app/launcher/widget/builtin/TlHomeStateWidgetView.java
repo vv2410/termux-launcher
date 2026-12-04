@@ -106,12 +106,14 @@ public class TlHomeStateWidgetView extends BuiltinWidgetView {
     }
 
     @NonNull private View buildOneByOne(@NonNull BuiltinWidgetUi ui) {
-        headerBat = singleLine(ui, 10f, 0xFF59EB94, true);
-        ramText = singleLine(ui, 10f, 0xFFD9E6FA, false);
-        tempText = singleLine(ui, 9.5f, 0xFFFABD57, true);
-        LinearLayout col = ui.column(3, headerBat, ramText, tempText);
-        col.setGravity(Gravity.CENTER_VERTICAL);
-        inset(col, 8, 6, 8, 6, ui);
+        headerBat = singleLine(ui, 9.5f, 0xFF59EB94, true);
+        ramText = singleLine(ui, 9.5f, 0xFFD9E6FA, false);
+        tempText = singleLine(ui, 9f, 0xFFFABD57, true);
+        FitStack col = FitStack.column(getContext()).centerAlong()
+            .add(headerBat, FitStack.ESSENTIAL, 0)
+            .add(ramText, 20, ui.dp(2))
+            .add(tempText, 10, ui.dp(2));
+        inset(col, 6, 5, 6, 5, ui);
         return col;
     }
 
@@ -138,22 +140,27 @@ public class TlHomeStateWidgetView extends BuiltinWidgetView {
     }
 
     @NonNull private View buildFourByOne(@NonNull BuiltinWidgetUi ui) {
-        signalText = singleLine(ui, 10f, 0xFFF0F7FF, true);
-        headerBat = singleLine(ui, 10f, 0xFF59EB94, true);
-        ramText = singleLine(ui, 9.5f, 0xFFD9E6FA, false);
+        signalText = singleLine(ui, 9.5f, 0xFFF0F7FF, true);
+        headerBat = singleLine(ui, 9.5f, 0xFF59EB94, true);
+        ramText = singleLine(ui, 9f, 0xFFD9E6FA, false);
         ramBar = ui.bar(0f, 0xFF3DADFA, 4);
-        romText = singleLine(ui, 9.5f, 0xFFD9E6FA, false);
+        romText = singleLine(ui, 9f, 0xFFD9E6FA, false);
         romBar = ui.bar(0f, 0xFFB373FA, 4);
-        tempText = singleLine(ui, 9.5f, 0xFFFABD57, true);
+        tempText = singleLine(ui, 9f, 0xFFFABD57, true);
 
-        LinearLayout left = ui.column(4, signalText, headerBat, tempText);
-        left.setGravity(Gravity.CENTER_VERTICAL);
-        LinearLayout right = ui.column(4, ramText, ramBar, romText, romBar);
-        right.setGravity(Gravity.CENTER_VERTICAL);
+        FitStack left = FitStack.column(getContext()).centerAlong()
+            .add(signalText, FitStack.ESSENTIAL, 0)
+            .add(headerBat, 20, ui.dp(2))
+            .add(tempText, 10, ui.dp(2));
+        FitStack right = FitStack.column(getContext()).centerAlong()
+            .add(ramText, FitStack.ESSENTIAL, 0)
+            .add(ramBar, 30, ui.dp(2))
+            .add(romText, 20, ui.dp(2))
+            .add(romBar, 10, ui.dp(2));
 
-        LinearLayout row = ui.row(10, BuiltinWidgetUi.flex(left), BuiltinWidgetUi.flex(right));
+        LinearLayout row = ui.row(8, BuiltinWidgetUi.flex(left), BuiltinWidgetUi.flex(right));
         row.setGravity(Gravity.CENTER_VERTICAL);
-        inset(row, 12, 6, 12, 6, ui);
+        inset(row, 10, 5, 10, 5, ui);
         return row;
     }
 
